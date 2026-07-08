@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FISH-HUB PRO | Глобальный Навигатор и Мега-Энциклопедия Рыболова</title>
+    <style>
+        :root { --bg-dark: #070b14; --bg-panel: rgba(16, 23, 42, 0.75); --border: #1e293b; --cyan: #00d2ff; --gold: #f59e0b; --text: #f8fafc; --text-muted: #64748b; --success: #10b981; --danger: #ef4444; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--bg-dark); background-image: radial-gradient(circle at 50% 0%, #1e294b 0%, var(--bg-dark) 80%); color: var(--text); margin: 0; padding: 0; line-height: 1.5; }
+        .mega-nav { background: rgba(7, 11, 20, 0.95); border-bottom: 1px solid var(--border); padding: 15px 25px; position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(12px); display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 20px; font-weight: 900; background: linear-gradient(135deg, var(--cyan), var(--success)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px; }
+        .nav-links { display: flex; gap: 15px; flex-wrap: wrap; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; transition: color 0.2s; padding: 5px 8px; border-radius: 4px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--cyan); background: rgba(0,210,255,0.1); }
+        .hero { text-align: center; padding: 50px 20px 30px; background: radial-gradient(circle at 50% 50%, rgba(30,41,59,0.5) 0%, transparent 70%); }
+        .hero h1 { font-size: 34px; font-weight: 800; margin: 0; color: #fff; letter-spacing: -1px; text-transform: uppercase; }
+        .hero p { color: var(--text-muted); max-width: 700px; margin: 8px auto 0; font-size: 15px; }
+    </style>
+</head>
+<head>
+    <style>
+        .main-container { max-width: 1300px; margin: 0 auto; padding: 0 20px 60px; display: grid; grid-template-columns: 1fr; gap: 30px; }
+        .block-title { font-size: 16px; font-weight: 800; color: var(--cyan); margin: 30px 0 15px; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; border-left: 4px solid var(--cyan); padding-left: 12px; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .mega-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); transition: all 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+        .mega-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+        .card-meta { font-size: 10px; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+        .card-title { font-size: 17px; font-weight: 700; margin: 0 0 8px; color: #fff; }
+        .card-text { font-size: 13px; color: var(--text-muted); margin: 0 0 15px; text-align: justify; }
+        .badge-list { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 15px; }
+        .tag-badge { font-size: 10px; font-weight: 700; background: #0f172a; border: 1px solid #334155; padding: 2px 6px; border-radius: 4px; color: var(--cyan); }
+        .action-link { background: #1e293b; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; transition: background 0.2s; }
+        .action-link:hover { background: var(--cyan); color: var(--bg-dark); }
+        .inputs-row { display: flex; flex-wrap: wrap; gap: 15px; align-items: flex-end; }
+        .input-group { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 140px; }
+        .input-group label { font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+        .input-group input, .input-group select { background: #090d16; border: 1px solid var(--border); border-radius: 6px; padding: 10px; color: #fff; font-size: 13px; font-weight: bold; width: 100%; box-sizing: border-box; }
+        .action-btn { background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; height: 38px; }
+    </style>
+</head>
+<body>
+
+<nav class="mega-nav">
+    <div class="logo">🧲 FISH-HUB PRO (2026)</div>
+    <div class="nav-links">
+        <a href="#biocalc" class="active">ИИ-Прогноз клёва</a>
+        <a href="#tackles">Тактика & Снасти</a>
+        <a href="#fish-db">Атлас Ихтиофауны</a>
+        <a href="#cookbook">Кухня & Узлы</a>
+        <a href="#trophy-log">Реестр уловов</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>Глобальная База Знаний и Цифровой Навигатор Рыболова</h1>
+    <p>Профессиональный Мега-Портал: исчерпывающие инструкции по всем видам лова, барометрические симуляторы активности рыбы и интерактивный бортовой журнал трофеев.</p>
+</div>
+
+<div class="main-container">
+    <!-- РАЗДЕЛ 1: СИМУЛЯТОР БИОАКТИВНОСТИ -->
+    <div class="block-title" id="biocalc">📊 Метеорологический ИИ-Модуль Анализа Биоактивности Водоема</div>
+    <div style="background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.3);">
+        <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+            <button class="sel-btn active" id="sSummer" onclick="changeSeason('summer')" style="background: #1e293b; border: 1px solid var(--cyan); color: #fff; padding: 8px 16px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;">Открытая вода (Лето/Осень)</button>
+            <button class="sel-btn" id="sWinter" onclick="changeSeason('winter')" style="background: #0f172a; border: 1px solid var(--border); color: var(--text-muted); padding: 8px 16px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;">Подледный лов (Зима/Весна)</button>
+        </div>
+        <div class="inputs-row">
+            <div class="input-group">
+                <label>Атмосферное давление (мм рт.ст.):</label>
+                <input type="number" id="baroVal" value="745">
+            </div>
+            <div class="input-group">
+                <label>Тренд давления (за 6 часов):</label>
+                <select id="baroTrend">
+                    <option value="stable">Стабильное (Идеально)</option>
+                    <option value="rising">Резко растет (Рыба болеет)</option>
+                    <option value="falling">Резко падает (Хищник активен)</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Состояние неба и осадки:</label>
+                <select id="skyCondition">
+                    <option value="overcast">Пасмурно / Умеренный дождь</option>
+                    <option value="sunny">Ясно / Безветренная жара</option>
+                    <option value="storm">Грозовой фронт / Шквал</option>
+                </select>
+            </div>
+            <button class="action-btn" onclick="runMegaBioCalc()">Запустить Анализ Водоема</button>
+        </div>
+        <div id="calcOutput" style="margin-top: 20px;"></div>
+    </div>
+    <!-- РАЗДЕЛ 2: МЕГА-ЭНЦИКЛОПЕДИЯ СНАСТЕЙ -->
+    <div class="block-title" id="tackles">🎣 Профессиональная Тактическая Энциклопедия Снастей</div>
+    <div class="info-grid">
+        <div class="mega-card">
+            <div>
+                <div class="card-meta">Спиннинговая ловля</div>
+                <div class="card-title">Ультралайт, Джиг и Твичинг</div>
+                <div class="card-text">Полное руководство по охоте за хищником. Разбор строя удилищ (Fast, Extra Fast). Специфика работы с плетеными шнурами класса PE (от 0.4 до 1.5). Особенности джиговой анимации: классическая "ступенька" (два оборота — пауза), волочение по дну, подрывы удилищем. Нюансы твичинга глубоководных воблеров-суспендеров при пассивной щуке.</div>
+                <div class="badge-list">
+                    <span class="tag-badge">Офсетные крючки</span><span class="tag-badge">Флюорокарбон</span><span class="tag-badge">Поводок-струна</span>
+                </div>
+            </div>
+            <a href="#biocalc" class="action-link">Подобрать блесну</a>
+        </div>
+        <div class="mega-card">
+            <div>
+                <div class="card-meta">Фидерный карпфишинг</div>
+                <div class="card-title">Классический Фидер и Флэт-Метод</div>
+                <div class="card-text">Тактика удержания стаи на прикормочном пятне. Архитектура донных монтажей: Патерностер Гарднера, Инлайн (In-line), Петля Мебиуса и Несимметричная петля. Использование фидергама (Feeder Gum) для амортизации рывков крупного карпа или сазана при тонком поводке. Стратегия маркерения дна, поиск ракушечника, перепадов глубин, бровок и русловых аномалий.</div>
+                <div class="badge-list">
+                    <span class="tag-badge">Метод-микс</span><span class="tag-badge">Маркерный груз</span><span class="tag-badge">Клипсование</span>
+                </div>
+            </div>
+            <a href="#biocalc" class="action-link">Рецепт бойлов</a>
+        </div>
+        <div class="mega-card">
+            <div>
+                <div class="card-meta">Поплавочные системы</div>
+                <div class="card-title">Маховая, Матчевая и Болонская ловля</div>
+                <div class="card-text">Ювелирная отладка деликатных снастей. Схемы распределения огрузки: цепочка дробинок, подпасок, скользящая оливка для течения. Расчет грузоподъемности поплавков (от 0.5г до 12г). Тактика ловли на реках с придерживанием оснастки в проводку. Особенности болонского удилища с кольцами и инерционной катушкой для сверхдальних заплывов насадки.</div>
+                <div class="badge-list">
+                    <span class="tag-badge">Подпасок</span><span class="tag-badge">Стопорные узлы</span><span class="tag-badge">Матчевая леска</span>
+                </div>
+            </div>
+            <a href="#biocalc" class="action-link">Схемы проводок</a>
+        </div>
+    </div>
+
+    <!-- РАЗДЕЛ 3: ГЛОБАЛЬНЫЙ АТЛАС ИХТИОФАУНЫ -->
+    <div class="block-title" id="fish-db">🐟 Глобальный Иллюстрированный Атлас Повадок и Ловли Рыб</div>
+    <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+        <button class="sel-btn active" id="fAll" onclick="filterMegaFish('all')" style="background: #1e293b; border: 1px solid var(--cyan); color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;">Все обитатели</button>
+        <button class="sel-btn" id="fPred" onclick="filterMegaFish('predator')" style="background: #0f172a; border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;">Хищные виды</button>
+        <button class="sel-btn" id="fPeace" onclick="filterMegaFish('peace')" style="background: #0f172a; border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;">Мирные виды</button>
+    </div>
+    <div class="info-grid" id="megaFishGrid">
+        <div class="mega-card fish-item predator">
+            <div>
+                <div class="card-meta" style="color: #ef4444;">Хищник • Русловой</div>
+                <div class="card-title">Трофейная Щука (Пятнистая)</div>
+                <div class="card-text"><b>Повадки:</b> Засадный хищник. Обитает в закоряженных ямах, на границах водной растительности и чистой воды, глубоких бровках. Максимальная активность — осенью ("осенний жор") при падении температуры воды ниже 12°C.<br><b>Тактика лова:</b> Твичинг крупных воблеров-минноу (130-160мм), джиг на крупную силиконовую резину (5-7 дюймов), ловля на живца на кружки.</div>
+            </div>
+        </div>
+        <div class="mega-card fish-item peace">
+            <div>
+                <div class="card-meta" style="color: #10b981;">Мирная • Донная</div>
+                <div class="card-title">Золотистый Лещ (Крупный)</div>
+                <div class="card-text"><b>Повадки:</b> Стайная осторожная рыба. Перемещается по русловым столам, ракушечным косам и глубоким заливам с илисто-глинистым дном. Ночью может выходить кормиться на мелководные бровки.<br><b>Тактика лова:</b> Фидерная ловля с обязательным клипсованием дистанции. Прикормка должна содержать крупные компоненты (горох, кукуруза, пшено) и сладкие ароматизаторы (корица, ваниль).</div>
+            </div>
+        </div>
+        <div class="mega-card fish-item predator">
+            <div>
+                <div class="card-meta" style="color: #ef4444;">Хищник • Глубинный</div>
+                <div class="card-title">Клыкастый Судак (Речной)</div>
+                <div class="card-text"><b>Повадки:</b> Светобоязливая рыба. Днем стоит на больших глубинах, каменистых и ракушечных грядах, под корягами. В сумерках и ночью выходит охотиться на песчаные мели и перекаты.<br><b>Тактика лова:</b> Сверхтяжелый классический джиг. Отличные результаты дают поролоновые рыбки, мандулы ярких расцветок и узкие колеблющиеся блесны методом "в отвес".</div>
+            </div>
+        </div>
+        <div class="mega-card fish-item peace">
+            <div>
+                <div class="card-meta" style="color: #10b981;">Мирная • Мощная</div>
+                <div class="card-title">Дикий Сазан (Карп)</div>
+                <div class="card-text"><b>Повадки:</b> Сверхмощная теплолюбивая рыба. Держится крепких мест: затопленные леса, закоряженные русла, глубокие ямы под обрывистыми берегами. Питается побегами камыша, моллюсками дрейссены.<br><b>Тактика лова:</b> Профессиональный карпфишинг. Мощные карповые удилища с тестом от 3.5 lbs, катушки с байтраннером. В качестве насадки и прикормки используются питательные вареные бойлы (16-24мм).</div>
+            </div>
+        </div>
+        <div class="mega-card fish-item predator">
+            <div>
+                <div class="card-meta" style="color: #ef4444;">Хищник • Пелагический</div>
+                <div class="card-title">Речной Жерех (Шереспер)</div>
+                <div class="card-text"><b>Повадки:</b> Охотится в верхних слоях воды на сильном течении, перекатах, отбойных струях около мостов. Устраивает знаменитые жереховые "бои", оглушая стаи малька ударами мощного хвоста.<br><b>Тактика лова:</b> Сверхдальний заброс скоростных приманок. Используются тяжелые компактные блесны типа Кастмастер (Kastmaster), пилькеры, девоны и поверхностные воокеры. Нужна быстрая проводка.</div>
+            </div>
+        </div>
+        <div class="mega-card fish-item peace">
+            <div>
+                <div class="card-meta" style="color: #10b981;">Мирная • Зарослевая</div>
+                <div class="card-title">Бронзовый Линь (Озерный)</div>
+                <div class="card-text"><b>Повадки:</b> Крайне оседлая и скрытная рыба. Живет в сильно заросших озерах, старицах и прудах с толстым слоем ила. Питается личинками насекомых, рачками. Почти не выдает своего присутствия.<br><b>Тактика лова:</b> Тонкая поплавочная снасть. Ловля ведется в специально расчищенных "окнах" среди кувшинок и рогоза. Лучшие насадки: пучок свежих навозных червей, очищенная шейка рака, творог в прикормке.</div>
+            </div>
+        </div>
+    </div>
+    <!-- РАЗДЕЛ 4: КУХНЯ, КУЛЬТУРА И УЗЛЫ -->
+    <div class="block-title" id="cookbook">🏕️ Походный Справочник: Рыболовная Кухня и Схемы Узлов</div>
+    <div class="info-grid">
+        <div class="mega-card">
+            <div>
+                <div class="card-meta">Костровая кулинария</div>
+                <div class="card-title">Настоящая Тройная Уха</div>
+                <div class="card-text"><b>Рецепт:</b> 1) Первая закладка: мелкая рыба (ерш, окунь) варится в марле вместе с чешуей для наваристого бульона, затем удаляется. 2) Вторая закладка: крупные куски белой рыбы (судак, лещ), картофель, лук, специи. 3) Секрет финала: за 2 минуты до снятия с костра в котелок вливается рюмка водки и на 5 секунд тушится горящая березовая головешка для аромата дыма.</div>
+            </div>
+        </div>
+        <div class="mega-card">
+            <div>
+                <div class="card-meta">Прочность оснастки</div>
+                <div class="card-title">Топ-3 Рыболовных Узла</div>
+                <div class="card-text"><b>1) Клинч (Clinch)</b> — лучший узел для привязывания крючков и вертлюгов к монофильной леске. Держит до 95% прочности.<br><b>2) Паломар (Palomar)</b> — идеален для плетеных шнуров, незаменим при монтаже спиннинговых карабинов.<br><b>3) Морковка (Albright/Carrot)</b> — лучший узел для связывания основного плетеного шнура и толстого флюорокарбонового поводка.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- РАЗДЕЛ 5: ЦИФРОВОЙ РЕЕСТР ТРОФЕЕВ -->
+    <div class="block-title" id="trophy-log">📝 Бортовой Реестр Полевых Отчетов и Уловов</div>
+    <div class="mega-card" style="background: rgba(16, 23, 42, 0.4); border-style: dashed; border-color: #334155;">
+        <div class="inputs-row">
+            <div class="input-group">
+                <label>Пойманный трофей:</label>
+                <input type="text" id="addFishName" value="Сазан дикий">
+            </div>
+            <div class="input-group">
+                <label>Точный вес (кг):</label>
+                <input type="number" id="addFishWeight" value="5.2" step="0.1">
+            </div>
+            <div class="input-group">
+                <label>Тип снасти и приманка:</label>
+                <input type="text" id="addFishGear" value="Фидер, Бойл Слива 20мм">
+            </div>
+            <button class="action-btn" onclick="addNewTrophy()" style="height: 38px;">Зафиксировать Трофей</button>
+        </div>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 25px; font-size: 13px; text-align: left;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--border); color: var(--cyan); font-weight: bold; text-transform: uppercase;">
+                    <th style="padding: 12px 10px;">Экземпляр рыбы</th><th style="padding: 12px 10px;">Масса трофея</th><th style="padding: 12px 10px;">Метод лова / Наживка</th>
+                </tr>
+            </thead>
+            <tbody id="trophyLogTableBody">
+                <tr style="border-bottom: 1px solid var(--border);">
+                    <td style="padding: 10px;">Щука обыкновенная</td><td style="padding: 10px; color: var(--gold); font-weight: bold;">4.1 кг</td><td style="padding: 10px;">Спиннинг, Воблер Минноу 130</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    var currentActiveSeason = 'summer';
+
+    function changeSeason(season) {
+        currentActiveSeason = season;
+        document.getElementById('sSummer').style.background = '#0f172a';
+        document.getElementById('sSummer').style.borderColor = 'var(--border)';
+        document.getElementById('sSummer').style.color = 'var(--text-muted)';
+        document.getElementById('sWinter').style.background = '#0f172a';
+        document.getElementById('sWinter').style.borderColor = 'var(--border)';
+        document.getElementById('sWinter').style.color = 'var(--text-muted)';
+        
+        if (season === 'summer') {
+            document.getElementById('sSummer').style.background = '#1e293b';
+            document.getElementById('sSummer').style.borderColor = 'var(--cyan)';
+            document.getElementById('sSummer').style.color = '#fff';
+            document.getElementById('baroVal').value = "745";
+        } else {
+            document.getElementById('sWinter').style.background = '#1e293b';
+            document.getElementById('sWinter').style.borderColor = 'var(--cyan)';
+            document.getElementById('sWinter').style.color = '#fff';
+            document.getElementById('baroVal').value = "755";
+        }
+    }
+
+    function runMegaBioCalc() {
+        var baro = parseInt(document.getElementById('baroVal').value);
+        var trend = document.getElementById('baroTrend').value;
+        var sky = document.getElementById('skyCondition').value;
+        var out = document.getElementById('calcOutput');
+        
+        if (isNaN(baro)) {
+            out.innerHTML = "<div style='color:var(--danger); font-weight:bold;'>⚠️ ОШИБКА: Введите числовое значение давления!</div>";
+            return;
+        }
+
+        var score = 60; 
+        var standardBaro = (currentActiveSeason === 'summer') ? 745 : 755;
+        
+        var delta = Math.abs(baro - standardBaro);
+        score -= (delta * 3.5);
+
+        if (trend === 'stable') score += 15;
+        if (trend === 'falling') score += 5; 
+        if (trend === 'rising') score -= 20;
+
+        if (sky === 'overcast') score += 15; 
+        if (sky === 'sunny' && currentActiveSeason === 'summer') score -= 15; 
+        if (sky === 'storm') score -= 40; 
+
+        if (score > 98) score = 98;
+        if (score < 5) score = 5;
+
+        var barColor = "var(--success)";
+        var summary = "ИДЕАЛЬНЫЕ УСЛОВИЯ! Рыба массово выходит на кормежку. Не упустите момент!";
+        if (score < 70) { barColor = "var(--gold)"; summary = "УМЕРЕННЫЙ КЛЁВ. Потребуется частая смена точек, подбор деликатных поводков и активный поиск горизонта рыбы."; }
+        if (score < 40) { barColor = "var(--danger)"; summary = "ОТПРАВЛЯТЬСЯ НА ВОДОЕМ НЕ РЕКОМЕНДУЕТСЯ. Из-за барометрического скачка у рыбы сжата плавательная капсула, она стоит в анабиозе."; }
+
+        out.innerHTML = `
+            <div style="background: #090d16; border: 1px solid var(--border); border-radius: 8px; padding: 20px;">
+                <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Прогноз биоактивности ихтиофауны:</div>
+                <div style="font-size: 36px; font-weight: 900; color: ${barColor}; margin: 5px 0;">${score}% Активности</div>
+                <div style="font-size: 13px; color: #fff; font-weight: 600; line-height: 1.4;">${summary}</div>
+            </div>`;
+    }
+
+    function filterMegaFish(type) {
+        document.getElementById('fAll').style.background = '#0f172a'; document.getElementById('fAll').style.borderColor = 'var(--border)'; document.getElementById('fAll').style.color = 'var(--text-muted)';
+        document.getElementById('fPred').style.background = '#0f172a'; document.getElementById('fPred').style.borderColor = 'var(--border)'; document.getElementById('fPred').style.color = 'var(--text-muted)';
+        document.getElementById('fPeace').style.background = '#0f172a'; document.getElementById('fPeace').style.borderColor = 'var(--border)'; document.getElementById('fPeace').style.color = 'var(--text-muted)';
+        
+        if (type === 'all') { document.getElementById('fAll').style.background = '#1e293b'; document.getElementById('fAll').style.borderColor = 'var(--cyan)'; document.getElementById('fAll').style.color = '#fff'; }
+        if (type === 'predator') { document.getElementById('fPred').style.background = '#1e293b'; document.getElementById('fPred').style.borderColor = 'var(--cyan)'; document.getElementById('fPred').style.color = '#fff'; }
+        if (type === 'peace') { document.getElementById('fPeace').style.background = '#1e293b'; document.getElementById('fPeace').style.borderColor = 'var(--cyan)'; document.getElementById('fPeace').style.color = '#fff'; }
+
+        var elements = document.getElementsByClassName('fish-item');
+        for (var i = 0; i < elements.length; i++) {
+            if (type === 'all') {
+                elements[i].style.display = 'flex';
+            } else {
+                if (elements[i].classList.contains(type)) {
+                    elements[i].style.display = 'flex';
+                } else {
+                    elements[i].style.display = 'none';
+                }
+            }
+        }
+    }
+
+    function addNewTrophy() {
+        var name = document.getElementById('addFishName').value;
+        var weight = document.getElementById('addFishWeight').value;
+        var gear = document.getElementById('addFishGear').value;
+        var tbody = document.getElementById('trophyLogTableBody');
+
+        if(!name || !weight || !gear) { alert('Заполните абсолютно все графы реестра улова!'); return; }
+
+        var tr = document.createElement('tr');
+        tr.style.borderBottom = "1px solid var(--border)";
+        tr.innerHTML = `<td style="padding: 10px;">${name}</td><td style="padding: 10px; color: var(--gold); font-weight:bold;">${weight} кг</td><td style="padding: 10px;">${gear}</td>`;
+        tbody.insertBefore(tr, tbody.firstChild);
+    }
+</script>
+</body>
+</html>
